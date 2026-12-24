@@ -7,19 +7,30 @@ import javax.swing.*;
 
 public class Interfaz extends JFrame implements ActionListener{
     //Atributos
-    public JLabel lbl1, lblTortuga, lblCarro, lblPersona, lblCaballo, lblAvion;
+    public JLabel lbl1, lblTortuga, lblCarro, lblPersona, lblCaballo, lblAvion, lblGanador;
     public JButton btn1;
+
+    private String ganador = null;
+    private int corredoresTerminados = 0;
 
     //Constructor
     public Interfaz(){
         ventana();
 
         //Labels
+            //bienvenida
         lbl1 = new JLabel("Bienvenido a la carrera");
         lbl1.setBounds(292,10,315,30);
         lbl1.setForeground(Color.RED);
         lbl1.setFont(new Font("Consola",Font.BOLD,28));
         add(lbl1);
+        
+        //ganador
+        lblGanador = new JLabel("");
+        lblGanador.setBounds(350,600, 400, 30);
+        lblGanador.setForeground(Color.BLUE);
+        lblGanador.setFont(new Font("Consola",Font.BOLD,28));
+        add(lblGanador);
 
             //imagen de la tortuga
         ImageIcon torOrig = new ImageIcon("/C://Users//Carlos//Desktop//Tarea_4_202503859//img//tortuga.png/");
@@ -66,14 +77,14 @@ public class Interfaz extends JFrame implements ActionListener{
         lblAvion.setBounds(21, 525, 81, 48);
         add(lblAvion);    
 
-        //para la linea de salida
+        //linea de salida
         JLabel lineaSalida = new JLabel();
         lineaSalida.setOpaque(true);
         lineaSalida.setBackground(Color.DARK_GRAY);
         lineaSalida.setBounds(104, 115, 7, 495);
         add(lineaSalida);
 
-        //para la linea de meta
+        //linea de meta
         JLabel lineaMeta = new JLabel();
         lineaMeta.setOpaque(true);
         lineaMeta.setBackground(Color.RED);
@@ -92,6 +103,23 @@ public class Interfaz extends JFrame implements ActionListener{
     //Metodo actionPerformed
     public void actionPerformed(ActionEvent e){
 
+        btn1.setEnabled(false);
+        ganador = null;
+        corredoresTerminados = 0;
+        lblGanador.setText("Carrera en curso...");
+
+        Corredor hTortuga = new Corredor("Tortuga", lblTortuga, 820, this);
+        Corredor hPersona = new Corredor("Persona", lblPersona, 820, this);
+        Corredor hCarro   = new Corredor("Carro", lblCarro, 820, this);
+        Corredor hCaballo = new Corredor("Caballo", lblCaballo, 820, this);
+        Corredor hAvion   = new Corredor("Avión", lblAvion, 820, this);
+
+        hTortuga.start();
+        hPersona.start();
+        hCarro.start();
+        hCaballo.start();
+        hAvion.start();
+
     }//fin del metodo actionPerformed 
 
     //Metodo para mostrar el la ventana
@@ -105,4 +133,17 @@ public class Interfaz extends JFrame implements ActionListener{
 
     }//fin del metodo panel
 
+
+        // Métodos de control
+    public synchronized void registrarLlegada(String nombreCorredor) {
+        if (ganador == null) {
+            ganador = nombreCorredor;
+            lblGanador.setText("Ganador: " + ganador);
+        }
+
+        corredoresTerminados++;
+        if (corredoresTerminados == 5) {
+            btn1.setEnabled(true);
+        }
+    }
 }//fin de clase Interfaz
